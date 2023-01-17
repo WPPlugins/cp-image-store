@@ -204,5 +204,5 @@ class Elementor_Image_Store_Product_Widget extends Widget_Base {
 } // End Elementor_Image_Store_Product_Widget
 
 // Register the widgets
-Plugin::instance()->widgets_manager->register_widget_type( new Elementor_Image_Store_Widget() );
-Plugin::instance()->widgets_manager->register_widget_type( new Elementor_Image_Store_Product_Widget() );
+Plugin::instance()->widgets_manager->register( new Elementor_Image_Store_Widget() );
+Plugin::instance()->widgets_manager->register( new Elementor_Image_Store_Product_Widget() );

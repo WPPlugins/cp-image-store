@@ -746,3 +746,7 @@ category: allows display in the store the images belonging to the category defin
 
 * Improves the plugin code and security.
 * Removes calls to a deprecated function.
+
+= 1.0.73 =
+
+* Modifies the integration with Elementor to ensure compatibility with the latest version of Elementor.
