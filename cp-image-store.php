@@ -3,7 +3,7 @@
 Plugin Name: CP Image Store with Slideshow
 Plugin URI: http://wordpress.dwbooster.com/content-tools/image-store#download
 Description: Image Store is an online store for the sale of image files: images, predefined pictures, clipart, drawings, vector images. For payment processing, Image Store uses PayPal, which is the most widely used payment gateway, safe and easy to use.
-Version: 1.0.73
+Version: 1.0.74
 Author: CodePeople
 Author URI: http://wordpress.dwbooster.com/content-tools/image-store
 Text Domain: cp-image-store
@@ -75,7 +75,7 @@ $cpis_layouts        = array();
 $cpis_layout         = array();
 
 // CONST
-define( 'CPIS_VERSION', '1.0.73' );
+define( 'CPIS_VERSION', '1.0.74' );
 define( 'CPIS_PLUGIN_DIR', dirname( __FILE__ ) );
 define( 'CPIS_PLUGIN_URL', plugins_url( '', __FILE__ ) );
 define( 'CPIS_ADMIN_URL', rtrim( admin_url( get_current_blog_id() ), '/' ) . '/' );
@@ -568,6 +568,8 @@ if ( ! function_exists( 'cpis_init' ) ) {
 		// Create taxonomies
 		cpis_init_taxonomies();
 
+		add_action( 'save_post', 'cpis_save_image', 10, 3 );
+
 		if ( ! is_admin() ) {
 			add_action( 'wp_footer', 'cpis_footer' );
 			add_filter( 'get_pages', 'cpis_exclude_pages' );
@@ -822,7 +824,7 @@ if ( ! function_exists( 'cpis_admin_init' ) ) {
 		add_meta_box( 'cpis_image_metabox', __( "Image's data", 'cp-image-store' ), 'cpis_image_metabox', 'cpis_image', 'normal', 'high' );
 
 		// Save images
-		add_action( 'save_post', 'cpis_save_image', 10, 3 );
+		// add_action( 'save_post', 'cpis_save_image', 10, 3 );
 
 		add_action( 'admin_head', 'cpis_removemediabuttons' );
 

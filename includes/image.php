@@ -327,6 +327,10 @@ if ( ! function_exists( 'cpis_save_image' ) ) {
 			return;
 		}
 
+		if ( isset( $GLOBALS[ CPIS_SESSION_NAME ] ) ) {
+			unset( $GLOBALS[ CPIS_SESSION_NAME ][ 'cpis_page_'.$post_id ] );
+		}
+
 		if ( ! isset( $_POST['cpis_image_box_content_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['cpis_image_box_content_nonce'] ) ), plugin_basename( __FILE__ ) ) ) {
 			return;
 		}

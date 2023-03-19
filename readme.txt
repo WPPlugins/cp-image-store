@@ -3,7 +3,7 @@ Contributors: codepeople
 Donate link: http://wordpress.dwbooster.com/content-tools/image-store
 Tags:sell pictures,gallery,galleries,image store,paypal,photo store,slideshow,photo gallery,photography,photos,sell digital print,sell images,sell photo,sell photos,photo selling,images,image,photos,pictures,clipart,sell clipart,vector,e-commerce,ecommerce,facebook,google,google+,html5,carousel,shop,social,social network,store,twitter,discounts,post,posts,page,widget,plugin,admin,shortcode,comments,sidebar
 Requires at least: 3.5.0
-Tested up to: 6.1
+Tested up to: 6.2
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -750,3 +750,7 @@ category: allows display in the store the images belonging to the category defin
 = 1.0.73 =
 
 * Modifies the integration with Elementor to ensure compatibility with the latest version of Elementor.
+
+= 1.0.74 =
+
+* Clear session variables when editing the Music Store page.
