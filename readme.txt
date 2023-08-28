@@ -758,3 +758,7 @@ category: allows display in the store the images belonging to the category defin
 = 1.0.75 =
 
 * Modifies the banner module.
+
+= 1.1.0 =
+
+* Fixes deprecated notices in the latest version of PHP.

@@ -3,7 +3,7 @@
 Plugin Name: CP Image Store with Slideshow
 Plugin URI: http://wordpress.dwbooster.com/content-tools/image-store#download
 Description: Image Store is an online store for the sale of image files: images, predefined pictures, clipart, drawings, vector images. For payment processing, Image Store uses PayPal, which is the most widely used payment gateway, safe and easy to use.
-Version: 1.0.75
+Version: 1.1.0
 Author: CodePeople
 Author URI: http://wordpress.dwbooster.com/content-tools/image-store
 Text Domain: cp-image-store
@@ -75,7 +75,7 @@ $cpis_layouts        = array();
 $cpis_layout         = array();
 
 // CONST
-define( 'CPIS_VERSION', '1.0.75' );
+define( 'CPIS_VERSION', '1.1.0' );
 define( 'CPIS_PLUGIN_DIR', dirname( __FILE__ ) );
 define( 'CPIS_PLUGIN_URL', plugins_url( '', __FILE__ ) );
 define( 'CPIS_ADMIN_URL', rtrim( admin_url( get_current_blog_id() ), '/' ) . '/' );

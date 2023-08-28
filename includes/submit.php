@@ -3,7 +3,7 @@
 
 function cpis_make_seed() {
 	list($usec, $sec) = explode( ' ', microtime() );
-	return (float) $sec + ( (float) $usec * 100000 );
+	return intval( (float) $sec + ( (float) $usec * 1000000 ) );
 }
 
 	$options      = get_option( 'cpis_options' );
