@@ -275,6 +275,7 @@ if ( ! function_exists( 'cpis_image_metabox' ) ) {
         ';
 
 		echo '
+			<div class="cpis-file-list-container">
             <input type="button" value="' . esc_attr__( 'Add File', 'cp-image-store' ) . '" onclick="cpis_new_file();" class="button-primary" />
             <table class="form-table cpis-file-list">
                 <tr>
@@ -312,6 +313,8 @@ if ( ! function_exists( 'cpis_image_metabox' ) ) {
                     <td style="width:10%;"> <input type="button" onclick="cpis_remove_file(this);" value="' . esc_attr( __( 'Remove', 'cp-image-store' ) ) . '" class="button-secondary" /></td>
                 </tr>
             </table>
+			<input type="button" value="' . esc_attr__( 'Add File', 'cp-image-store' ) . '" onclick="cpis_new_file();" class="button-primary" />
+			</div>
         ';
 	}
 } // End cpis_image_metabox

@@ -766,3 +766,7 @@ category: allows display in the store the images belonging to the category defin
 = 1.1.1 =
 
 * Modifies the URLs to the IPN documentation.
+
+= 1.1.2 =
+
+* Implements minor changes in the product interface to improve the entry data.

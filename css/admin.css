@@ -1,6 +1,7 @@
 ﻿.cpis-property-container{float:left;}
 .cpis-comment{color:#CCC;font-style:italic;}
-.cpis-file-list{border:1px dotted #dfdfdf; width:100%;}
+.cpis-file-list-container{border:1px solid #c3c4c7; padding:10px;}
+.cpis-file-list{border:0; width:100%;}
 .cpis-file-list tr:first-child td{font-weight:bold;}
 .cpis-short-field{width: 100px;}
 .cpis-section-title,
