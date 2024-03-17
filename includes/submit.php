@@ -11,7 +11,7 @@ function cpis_make_seed() {
 	$language     = ( ! empty( $options['paypal']['language'] ) ) ? $options['paypal']['language'] : 'EN';
 	$paypal_email = $options['paypal']['paypal_email'];
 
-	$baseurl = CPIS_H_URL . '?cpis-action=ipn';
+	$notify_url_params = 'ipn';
 
 	$returnurl  = _cpis_create_pages( 'cpis-download-page', 'Download Page' );
 	$returnurl .= ( ( strpos( $returnurl, '?' ) === false ) ? '?' : '&' ) . 'cpis-action=download';
@@ -60,6 +60,10 @@ if ( $paypal_email ) { // Check for sealer email
 	$amount = round( $amount, 2 );
 
 	if ( $amount > 0 ) {
+		$notify_url_params .= $id . 'purchase_id=' . $purchase_id . '|rtn_act=purchased_product_cpis';
+		$transient_id = uniqid( 'cpis-ipn-', true );
+		set_transient( $transient_id, $notify_url_params, 24 * 60 *60 );
+		$notify_url_params = $transient_id;
 
 		// Removes invalid characters from products names
 		$title = html_entity_decode( $title, ENT_COMPAT, 'UTF-8' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
@@ -74,7 +78,7 @@ if ( $paypal_email ) { // Check for sealer email
 <input type="hidden" name="lc" value="<?php print esc_attr( $language ); ?>" />
 <input type="hidden" name="return" value="<?php print esc_url( $returnurl . '&purchase_id=' . $purchase_id ); ?>" />
 <input type="hidden" name="cancel_return" value="<?php print esc_url( $cancel_url ); ?>" />
-<input type="hidden" name="notify_url" value="<?php print esc_url( $baseurl . $id . 'purchase_id=' . $purchase_id . '|rtn_act=purchased_product_cpis' ); ?>" />
+<input type="hidden" name="notify_url" value="<?php print esc_url( CPIS_H_URL . '?cpis-action=' . $notify_url_params  ); ?>" />
 <input type="hidden" name="cmd" value="_xclick" />
 <input type="hidden" name="page_style" value="Primary" />
 <input type="hidden" name="no_shipping" value="1" />
