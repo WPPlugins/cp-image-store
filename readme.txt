@@ -774,3 +774,7 @@ category: allows display in the store the images belonging to the category defin
 = 1.1.3 =
 
 * Modifies the integration with the paytment gateways.
+
+= 1.1.4 =
+
+* Fixes a conflict in the activation process with WP6.5.
