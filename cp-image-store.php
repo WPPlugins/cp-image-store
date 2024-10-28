@@ -3,7 +3,7 @@
 Plugin Name: CP Image Store with Slideshow
 Plugin URI: http://wordpress.dwbooster.com/content-tools/image-store#download
 Description: Image Store is an online store for the sale of image files: images, predefined pictures, clipart, drawings, vector images. For payment processing, Image Store uses PayPal, which is the most widely used payment gateway, safe and easy to use.
-Version: 1.1.4
+Version: 1.1.5
 Author: CodePeople
 Author URI: http://wordpress.dwbooster.com/content-tools/image-store
 Text Domain: cp-image-store
@@ -76,7 +76,7 @@ $cpis_layouts        = array();
 $cpis_layout         = array();
 
 // CONST
-define( 'CPIS_VERSION', '1.1.4' );
+define( 'CPIS_VERSION', '1.1.5' );
 define( 'CPIS_PLUGIN_DIR', dirname( __FILE__ ) );
 define( 'CPIS_PLUGIN_URL', plugins_url( '', __FILE__ ) );
 define( 'CPIS_ADMIN_URL', rtrim( admin_url( get_current_blog_id() ), '/' ) . '/' );
@@ -1754,6 +1754,8 @@ if ( ! function_exists( 'cpis_reports_page' ) ) {
 		$to_year  = ( isset( $_POST['to_year'] ) ) ? @intval( $_POST['to_year'] ) : gmdate( 'Y' );
 
 		$group_by   = ( isset( $_POST['group_by'] ) ) ? sanitize_text_field( wp_unslash( $_POST['group_by'] ) ) : 'no_group';
+		if ( ! in_array( $group_by, array_keys( $group_by_arr ) ) ) $group_by = 'no_group';
+
 		$to_display = ( isset( $_POST['to_display'] ) ) ? sanitize_text_field( wp_unslash( $_POST['to_display'] ) ) : 'sales';
 
 		$_select = '';
