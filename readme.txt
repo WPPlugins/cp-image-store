@@ -4,7 +4,7 @@ Donate link: http://wordpress.dwbooster.com/content-tools/image-store
 Tags:image store,photo store,picture store,clipart store,show
 Requires at least: 3.5.0
 Tested up to: 6.7
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -786,3 +786,7 @@ category: allows display in the store the images belonging to the category defin
 = 1.1.6 =
 
 * Fixes a conflict with Elementor's cache which is currently in Beta.
+
+= 1.1.7 =
+
+* Resolves a compatibility issue with WordPress version previous to 5.5.
