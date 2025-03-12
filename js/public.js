@@ -5,7 +5,7 @@
 
 	var xmouse, ymouse;
 
-    $(document).bind( 'mousemove', function( e ){
+    $(document).on( 'mousemove', function( e ){
         xmouse = e.pageX;
         ymouse = e.pageY;
     } );
@@ -17,7 +17,7 @@
             e.pageY < e.data.y1 ||
             e.pageY > e.data.y2
         ){
-            $( document ).unbind( 'mousemove', cpis_mousemove );
+            $( document ).off( 'mousemove', cpis_mousemove );
             $( '.cpis-image-data' ).hide();
         }
     };
@@ -60,7 +60,7 @@
                         }
 
                        var d_o = d.offset();
-                        $( document ).bind(
+                        $( document ).on(
                             'mousemove',
                             {
                                 x1: d_o.left,
@@ -127,7 +127,7 @@
             }
 
             // Set license handle
-            $( '.cpis-license-title.cpis-link' ).click(
+            $( '.cpis-license-title.cpis-link' ).on('click',
                 function(){
                     var e = $( this );
                     $( '.cpis-license-container' )
@@ -142,7 +142,7 @@
                 }
             );
 
-            $( '.cpis-license-close' ).click(
+            $( '.cpis-license-close' ).on('click',
                 function(){
                     $( '.cpis-license-container' ).hide();
                 }
