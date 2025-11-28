@@ -44,8 +44,8 @@ jQuery(function(){
 							}
 						),
 						el(
-							'div', {className: 'cpis-iframe-container', key: 'cpis_iframe_container'},
-							el('div', {className: 'cpis-iframe-overlay', key: 'cpis_iframe_overlay'}),
+							'div', {className: 'cpis-iframe-container', key: 'cpis_iframe_container', style:{position:'relative'}},
+							el('div', {className: 'cpis-iframe-overlay', key: 'cpis_iframe_overlay', style:{position:'absolute',top:0,right:0,bottom:0,left:0}}),
 							el('iframe',
 								{
 									key: 'cpis_store_iframe',
@@ -196,8 +196,8 @@ jQuery(function(){
 						}
 					),
 					el(
-						'div', {className: 'cpis-iframe-container', key: 'cpis_iframe_container'},
-						el('div', {className: 'cpis-iframe-overlay', key: 'cpis_iframe_overlay'}),
+						'div', {className: 'cpis-iframe-container', key: 'cpis_iframe_container', style:{position:'relative'}},
+						el('div', {className: 'cpis-iframe-overlay', key: 'cpis_iframe_overlay', style:{position:'absolute',top:0,right:0,bottom:0,left:0}}),
 						el('iframe',
 							{
 								key: 'cpis_store_iframe',
