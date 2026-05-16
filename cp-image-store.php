@@ -3,7 +3,7 @@
 Plugin Name: CP Image Store with Slideshow
 Plugin URI: http://wordpress.dwbooster.com/content-tools/image-store#download
 Description: Image Store is an online store for the sale of image files: images, predefined pictures, clipart, drawings, vector images. For payment processing, Image Store uses PayPal, which is the most widely used payment gateway, safe and easy to use.
-Version: 1.2.0
+Version: 1.2.1
 Author: CodePeople
 Author URI: http://wordpress.dwbooster.com/content-tools/image-store
 Text Domain: cp-image-store
@@ -86,7 +86,7 @@ $cpis_layouts        = array();
 $cpis_layout         = array();
 
 // CONST
-define( 'CPIS_VERSION', '1.2.0' );
+define( 'CPIS_VERSION', '1.2.1' );
 define( 'CPIS_PLUGIN_DIR', dirname( __FILE__ ) );
 define( 'CPIS_PLUGIN_URL', plugins_url( '', __FILE__ ) );
 define( 'CPIS_ADMIN_URL', rtrim( admin_url( get_current_blog_id() ), '/' ) . '/' );
@@ -2090,17 +2090,16 @@ if ( ! function_exists( 'cpis_admin_enqueue_scripts' ) ) {
 		) {
 			wp_enqueue_style( 'jquery-style', '//ajax.googleapis.com/ajax/libs/jqueryui/1.8.3/themes/smoothness/jquery-ui.css', array(), CPIS_VERSION );
 			wp_enqueue_style( 'cpis-admin-style', CPIS_PLUGIN_URL . '/css/admin.css', array(), CPIS_VERSION );
-			wp_enqueue_script( 'json2' );
 			wp_enqueue_script( 'jquery-ui-core' );
 			wp_enqueue_script( 'jquery-ui-datepicker' );
-			wp_enqueue_script( 'cpis-admin-script', CPIS_PLUGIN_URL . '/js/admin.js', array( 'jquery', 'json2', 'jquery-ui-core', 'jquery-ui-datepicker' ), CPIS_VERSION, true );
+			wp_enqueue_script( 'cpis-admin-script', CPIS_PLUGIN_URL . '/js/admin.js', array( 'jquery', 'jquery-ui-core', 'jquery-ui-datepicker' ), CPIS_VERSION, true );
 		} elseif (
 			isset( $post ) && 'cpis_image' == $post->post_type
 		) {
 			wp_enqueue_script( 'jquery-ui-core' );
 			wp_enqueue_script( 'jquery-ui-datepicker' );
 			wp_enqueue_script( 'jquery-ui-dialog' );
-			wp_enqueue_script( 'cpis-admin-script', CPIS_PLUGIN_URL . '/js/admin.js', array( 'jquery', 'jquery-ui-core', 'jquery-ui-dialog', 'media-upload', 'json2', 'jquery-ui-datepicker' ), CPIS_VERSION, true );
+			wp_enqueue_script( 'cpis-admin-script', CPIS_PLUGIN_URL . '/js/admin.js', array( 'jquery', 'jquery-ui-core', 'jquery-ui-dialog', 'media-upload', 'jquery-ui-datepicker' ), CPIS_VERSION, true );
 
 			// Scripts and styles required for metaboxs
 			wp_enqueue_style( 'jquery-style', '//ajax.googleapis.com/ajax/libs/jqueryui/1.8.3/themes/smoothness/jquery-ui.css', array(), CPIS_VERSION );
@@ -2149,11 +2148,10 @@ if ( ! function_exists( 'cpis_enqueue_scripts' ) ) {
 			wp_enqueue_style( 'jquery-style', '//ajax.googleapis.com/ajax/libs/jqueryui/1.8.3/themes/smoothness/jquery-ui.css', array(), CPIS_VERSION );
 			wp_enqueue_style( 'cpis-style', CPIS_PLUGIN_URL . '/css/public.css', array(), CPIS_VERSION );
 
-			wp_enqueue_script( 'json2' );
 			wp_enqueue_script( 'jquery-ui-core' );
 			wp_enqueue_script( 'jquery-ui-position' );
 			wp_enqueue_script( 'cpis-carousel', CPIS_PLUGIN_URL . '/js/jquery.carouFredSel-6.2.1-packed.js', array(), CPIS_VERSION );
-			wp_enqueue_script( 'cpis-script', CPIS_PLUGIN_URL . '/js/public.js', array( 'jquery', 'json2', 'jquery-ui-core', 'cpis-carousel', 'jquery-ui-position' ), CPIS_VERSION );
+			wp_enqueue_script( 'cpis-script', CPIS_PLUGIN_URL . '/js/public.js', array( 'jquery', 'jquery-ui-core', 'cpis-carousel', 'jquery-ui-position' ), CPIS_VERSION );
 
 			// Load resources of layout
 			if ( ! empty( $cpis_layout ) ) {
@@ -2838,7 +2836,8 @@ if ( ! function_exists( 'cpis_check_download_permissions' ) ) {
 
 if ( ! function_exists( 'cpis_mime_content_type' ) ) {
 	function cpis_mime_content_type( $filename ) {
-		$idx   = strtolower( end( explode( '.', $filename ) ) );
+        $parts = explode( '.', $filename );
+		$idx   = strtolower( end( $parts ) );
 		$mimet = array(
 			'ai'      => 'application/postscript',
 			'3gp'     => 'audio/3gpp',

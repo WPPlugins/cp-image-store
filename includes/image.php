@@ -28,8 +28,8 @@ if ( ! function_exists( 'cpis_watermarkImage' ) ) {
 
 			$n_width = $n_height * $t_width / $t_height;
 
-			$image_p = imagecreatetruecolor( $n_width, $n_height );
-			imagecopyresampled( $image_p, $image, 0, 0, 0, 0, $n_width, $n_height, $width, $height );
+			$image_p = imagecreatetruecolor( intval( $n_width ), intval( $n_height ) ); // Create a new true color image
+			imagecopyresampled( $image_p, $image, 0, 0, 0, 0, intval( $n_width ), intval( $n_height ), intval( $width ), intval( $height ) ); // Copy and resize part of an image with resampling
 			switch ( $ext ) {
 				case 'jpg':
 				case 'jpeg':
@@ -540,11 +540,11 @@ if ( ! function_exists( 'cpis_save_image' ) ) {
 
 			foreach ( $cpis_file_new['name'] as $key => $value ) {
 				$file = array(
-					'name'     => sanitize_text_field( wp_unslash( $cpis_file_new['name'][ $key ] ) ),
-					'type'     => sanitize_text_field( wp_unslash( $cpis_file_new['type'][ $key ] ) ),
-					'tmp_name' => sanitize_text_field( wp_unslash( $cpis_file_new['tmp_name'][ $key ] ) ),
-					'error'    => sanitize_text_field( wp_unslash( $cpis_file_new['error'][ $key ] ) ),
-					'size'     => sanitize_text_field( wp_unslash( $cpis_file_new['size'][ $key ] ) ),
+					'name'     => $cpis_file_new['name'][ $key ],
+					'type'     => $cpis_file_new['type'][ $key ],
+					'tmp_name' => $cpis_file_new['tmp_name'][ $key ],
+					'error'    => $cpis_file_new['error'][ $key ],
+					'size'     => $cpis_file_new['size'][ $key ],
 				);
 
 				$movefile = wp_handle_upload( $file, $upload_overrides );
