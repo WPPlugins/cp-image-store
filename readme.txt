@@ -3,12 +3,12 @@ Contributors: codepeople
 Donate link: http://wordpress.dwbooster.com/content-tools/image-store
 Tags:image store,photo store,picture store,clipart store,show
 Requires at least: 3.5.0
-Tested up to: 7.0
-Stable tag: 1.2.2
+Tested up to: 7.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-CP Image Store with Slideshow is an online store for the sale of image files: images, predefined pictures, clipart, drawings, vector images. For payment processing, CP Image Store with Slideshow uses PayPal, which is the most widely used payment gateway, safe and easy to use.
+Sell photos, illustrations, and other digital images with PayPal. Showcase your catalog in a slideshow and set prices by resolution.
 
 == Description ==
 
@@ -94,6 +94,106 @@ The  Store may be configured to request the email address used in the purchasing
 2. Upload the entire "cp-image-store/" directory to the "/wp-content/plugins/" directory
 3. Activate the plugin through the "Plugins" menu in WordPress
 4. Set up your store via "Image Store/ Store Settings"
+
+**Creating content**
+
+**Inserting a new image in the store**
+
+To insert an image in the store,  press the menu option "Image Store / Images for Sale" which will show a list of previously entered images and associated data.
+
+To enter a new image, press the "Add New" button.
+
+The interface for entering data of an image is as follows:
+
+*   Enter Title Here: Enter the title of the image.
+*   Description: Enter the description of the picture. This field is optional, but many users take advantage of it when they want to give additional information about the image.
+*   Authors: Select the author or authors of the image. You can also add new authors.
+*   Type of Image: Select the type or types of image. You can also add a new image type.
+*   Scheme color: Select the color scheme of the image. You can also add a new color scheme.
+*   Images categories: Select a category or categories to which the image belongs or enter new categories. Categories can have a hierarchy.
+*   Select image for preview: Select the image to be edited to create its thumbnail and a preview image. If your version of the CP Image Store with Slideshow allows the use of watermark, it will be applied to the image.
+*   Image files: list of files associated with the image. If you wish to sell more than one version of the same image, add a new file for each of these images. This option allows the sale of the same image  in different resolutions at different prices.
+
+For each image file you can enter its width, height and price.
+
+**Publishing the CP Image Store with Slideshow**
+
+The CP Image Store with Slideshow can be posted on a page or post in WordPress. To insert the CP Image Store with Slideshow, go to the appropriate section (page or post) and create a new page / post.
+
+The image store adds two new icons on the post / page content editor. The first of the icons serves to insert the CP Image Store with Slideshow, the second - to insert a particular image.
+
+The button for the insertion of the CP Image Store with Slideshow creates a shortcode in the content of the post / page in the form:
+
+	[codepeople-image-store]
+
+The shortcode accepts a group of attributes to determine the products to display in the form by default (after display the store on page its products can vary if are modified the options for filtering)
+
+* search: Display the images with the term in the image description, or title:
+
+	`[codepeople-image-store search="people"]`
+
+* type: Accepts the slug of image type, and display the images associated with this type:
+
+	`[codepeople-image-store type="clip-art"]`
+
+* color: Accepts the slug of color, and display the images associated with this color:
+
+	`[codepeople-image-store color="full-color"]`
+
+* author: Accepts the slug of image author, and display the images that belong to the author:
+
+	`[codepeople-image-store author="photographer-name"]`
+
+* category: Accepts the slug of category, and display the images that belong to the category:
+
+	`[codepeople-image-store category="category-name"]`
+
+* carousel: Displays or hides the images carousel in the store's page. Values allowed 1 or 0:
+
+	`[codepeople-image-store carousel="1"]`
+
+* show_search_box: Displays or hides the search box in the store's page. Values allowed 1 or 0:
+
+	`[codepeople-image-store show_search_box="1"]`
+
+* show_type_filters: Displays or hides the option for filtering the images for type in the store's page. Values allowed 1 or 0:
+
+	`[codepeople-image-store show_type_filters="1"]`
+
+* show_color_filters: Displays or hides the option for filtering the images for colors in the store's page. Values allowed 1 or 0:
+
+	`[codepeople-image-store show_color_filters="1"]`
+
+* show_author_filters: Displays or hides the option for filtering the images for author in the store's page. Values allowed 1 or 0:
+
+	`[codepeople-image-store show_author_filters="1"]`
+
+* show_category_filters: Displays or hides the option for filtering the images for category in the store's page. Values allowed 1 or 0:
+
+	`[codepeople-image-store show_category_filters="1"]`
+
+* show_ordering: Displays or hides the box for ordering the images in the store's page. Values allowed 1 or 0:
+
+	`[codepeople-image-store show_ordering="1"]`
+
+* orderby: The values allowed are: purchases, post_title, post_date. Allows ordering the products in the store's page by the criteria defined in the attribute:
+
+	`[codepeople-image-store orderby="post_date"]`
+
+
+The button for inserting an image allows to enter the ID of the image and select the layout of the product to be displayed.
+
+**Publishing a particular image**
+
+To promote an particular image from other website's pages, or sidebars, there is available a icon over the pages/posts content. Pressing the icon is displayed a dialog for type the image's ID.
+
+If you want to insert the image on the website sidebars, there is available a widget in the widgets section.
+
+**Publishing a list of images (Available only in the Premium version)**
+
+To insert a list of images filtered by top selling or newest images, there is available a icon over the pages/posts content. Pressing the icon is displayed a dialog for select the filter option and type the number of images to display and the columns to distribute the images.
+
+If you want to insert the images list on the website sidebars, there is available a widget in the widgets section.
 
 == Interface ==
 
@@ -231,106 +331,6 @@ The structure of the XML file is:
 - The URLs to the thumbnails and images must be relative to the XML file.
 - The nodes: author, type, and color will generate new terms associated to the products.
 - There are multiple image nodes associated to a same product, because it is possible to sell different formats of an image from a same product, the width, height and price are the attributes of the images displayed in the public website, and its corresponding price.
-
-**Creating content**
-
-**Inserting a new image in the store**
-
-To insert an image in the store,  press the menu option "Image Store / Images for Sale" which will show a list of previously entered images and associated data.
-
-To enter a new image, press the "Add New" button.
-
-The interface for entering data of an image is as follows:
-
-*   Enter Title Here: Enter the title of the image.
-*   Description: Enter the description of the picture. This field is optional, but many users take advantage of it when they want to give additional information about the image.
-*   Authors: Select the author or authors of the image. You can also add new authors.
-*   Type of Image: Select the type or types of image. You can also add a new image type.
-*   Scheme color: Select the color scheme of the image. You can also add a new color scheme.
-*   Images categories: Select a category or categories to which the image belongs or enter new categories. Categories can have a hierarchy.
-*   Select image for preview: Select the image to be edited to create its thumbnail and a preview image. If your version of the CP Image Store with Slideshow allows the use of watermark, it will be applied to the image.
-*   Image files: list of files associated with the image. If you wish to sell more than one version of the same image, add a new file for each of these images. This option allows the sale of the same image  in different resolutions at different prices.
-
-For each image file you can enter its width, height and price.
-
-**Publishing the CP Image Store with Slideshow**
-
-The CP Image Store with Slideshow can be posted on a page or post in WordPress. To insert the CP Image Store with Slideshow, go to the appropriate section (page or post) and create a new page / post.
-
-The image store adds two new icons on the post / page content editor. The first of the icons serves to insert the CP Image Store with Slideshow, the second - to insert a particular image.
-
-The button for the insertion of the CP Image Store with Slideshow creates a shortcode in the content of the post / page in the form:
-
-	[codepeople-image-store]
-
-The shortcode accepts a group of attributes to determine the products to display in the form by default (after display the store on page its products can vary if are modified the options for filtering)
-
-* search: Display the images with the term in the image description, or title:
-
-	`[codepeople-image-store search="people"]`
-
-* type: Accepts the slug of image type, and display the images associated with this type:
-
-	`[codepeople-image-store type="clip-art"]`
-
-* color: Accepts the slug of color, and display the images associated with this color:
-
-	`[codepeople-image-store color="full-color"]`
-
-* author: Accepts the slug of image author, and display the images that belong to the author:
-
-	`[codepeople-image-store author="photographer-name"]`
-
-* category: Accepts the slug of category, and display the images that belong to the category:
-
-	`[codepeople-image-store category="category-name"]`
-
-* carousel: Displays or hides the images carousel in the store's page. Values allowed 1 or 0:
-
-	`[codepeople-image-store carousel="1"]`
-
-* show_search_box: Displays or hides the search box in the store's page. Values allowed 1 or 0:
-
-	`[codepeople-image-store show_search_box="1"]`
-
-* show_type_filters: Displays or hides the option for filtering the images for type in the store's page. Values allowed 1 or 0:
-
-	`[codepeople-image-store show_type_filters="1"]`
-
-* show_color_filters: Displays or hides the option for filtering the images for colors in the store's page. Values allowed 1 or 0:
-
-	`[codepeople-image-store show_color_filters="1"]`
-
-* show_author_filters: Displays or hides the option for filtering the images for author in the store's page. Values allowed 1 or 0:
-
-	`[codepeople-image-store show_author_filters="1"]`
-
-* show_category_filters: Displays or hides the option for filtering the images for category in the store's page. Values allowed 1 or 0:
-
-	`[codepeople-image-store show_category_filters="1"]`
-
-* show_ordering: Displays or hides the box for ordering the images in the store's page. Values allowed 1 or 0:
-
-	`[codepeople-image-store show_ordering="1"]`
-
-* orderby: The values allowed are: purchases, post_title, post_date. Allows ordering the products in the store's page by the criteria defined in the attribute:
-
-	`[codepeople-image-store orderby="post_date"]`
-
-
-The button for inserting an image allows to enter the ID of the image and select the layout of the product to be displayed.
-
-**Publishing a particular image**
-
-To promote an particular image from other website's pages, or sidebars, there is available a icon over the pages/posts content. Pressing the icon is displayed a dialog for type the image's ID.
-
-If you want to insert the image on the website sidebars, there is available a widget in the widgets section.
-
-**Publishing a list of images (Available only in the Premium version)**
-
-To insert a list of images filtered by top selling or newest images, there is available a icon over the pages/posts content. Pressing the icon is displayed a dialog for select the filter option and type the number of images to display and the columns to distribute the images.
-
-If you want to insert the images list on the website sidebars, there is available a widget in the widgets section.
 
 **Sales statistics**
 
@@ -812,3 +812,7 @@ category: allows display in the store the images belonging to the category defin
 = 1.2.2 =
 
 * Improves the Elementor integration module.
+
+= 1.2.3 =
+
+* Improves the compatibility with WP7.0.

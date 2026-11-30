@@ -3,7 +3,7 @@
 Plugin Name: CP Image Store with Slideshow
 Plugin URI: http://wordpress.dwbooster.com/content-tools/image-store#download
 Description: Image Store is an online store for the sale of image files: images, predefined pictures, clipart, drawings, vector images. For payment processing, Image Store uses PayPal, which is the most widely used payment gateway, safe and easy to use.
-Version: 1.2.2
+Version: 1.2.3
 Author: CodePeople
 Author URI: http://wordpress.dwbooster.com/content-tools/image-store
 Text Domain: cp-image-store
@@ -86,7 +86,7 @@ $cpis_layouts        = array();
 $cpis_layout         = array();
 
 // CONST
-define( 'CPIS_VERSION', '1.2.2' );
+define( 'CPIS_VERSION', '1.2.3' );
 define( 'CPIS_PLUGIN_DIR', dirname( __FILE__ ) );
 define( 'CPIS_PLUGIN_URL', plugins_url( '', __FILE__ ) );
 define( 'CPIS_ADMIN_URL', rtrim( admin_url( get_current_blog_id() ), '/' ) . '/' );
@@ -942,9 +942,9 @@ if ( ! function_exists( 'cpis_store_button' ) ) {
 		global $post;
 
 		if ( isset( $post ) && 'cpis_image' != $post->post_type ) {
-			print '<a href="javascript:cpis_insert_store();" title="' . esc_attr( __( 'Insert Image Store', 'cp-image-store' ) ) . '"><img src="' . esc_url( CPIS_PLUGIN_URL . '/images/image-store-icon.png' ) . '" alt="' . esc_attr( __( 'Insert Image Store', 'cp-image-store' ) ) . '" /></a>';
+			print '<a href="javascript:cpis_insert_store();" title="' . esc_attr( __( 'Insert Image Store', 'cp-image-store' ) ) . '" style="display:inline-block;margin-left:4px;margin-right:4px;padding:0;"><img src="' . esc_url( CPIS_PLUGIN_URL . '/images/image-store-icon.svg' ) . '" alt="' . esc_attr( __( 'Insert Image Store', 'cp-image-store' ) ) . '" style="width:22px;padding:0;" /></a>';
 
-			print '<a href="javascript:cpis_insert_product_window();" title="' . esc_attr( __( 'Insert Image Product', 'cp-image-store' ) ) . '"><img src="' . esc_url( CPIS_PLUGIN_URL . '/images/image-store-insert-product.png' ) . '" alt="' . esc_attr( __( 'Insert Image Product', 'cp-image-store' ) ) . '" /></a>';
+			print '<a href="javascript:cpis_insert_product_window();" title="' . esc_attr( __( 'Insert Image Product', 'cp-image-store' ) ) . '" style="display:inline-block;margin-left:4px;margin-right:4px;padding:0;"><img src="' . esc_url( CPIS_PLUGIN_URL . '/images/image-store-insert-product.svg' ) . '" alt="' . esc_attr( __( 'Insert Image Product', 'cp-image-store' ) ) . '" style="width:22px;padding:0;" /></a>';
 		}
 	}
 } // End cpis_store_button
@@ -956,7 +956,7 @@ if ( ! function_exists( 'cpis_menu_links' ) ) {
 
 			add_options_page( 'Image Store', 'Image Store', 'manage_options', CPIS_IMAGE_STORE_SLUG . '-settings-page', 'cpis_settings_page' );
 
-			add_menu_page( 'Image Store', 'Image Store', 'edit_pages', CPIS_IMAGE_STORE_SLUG, null, CPIS_IMAGES_URL . '/image-store-menu-icon.png' );
+			add_menu_page( 'Image Store', 'Image Store', 'edit_pages', CPIS_IMAGE_STORE_SLUG, null, CPIS_IMAGES_URL . '/image-store-menu-icon.svg' );
 
 			// Settings Submenu
 			add_submenu_page( CPIS_IMAGE_STORE_SLUG, 'Image Store Settings', 'Store Settings', 'manage_options', CPIS_IMAGE_STORE_SLUG . '-settings', 'cpis_settings_page' );
@@ -2125,9 +2125,9 @@ if ( ! function_exists( 'cpis_admin_enqueue_scripts' ) ) {
 			wp_enqueue_script( 'jquery-ui-dialog' );
 			wp_enqueue_script( 'cpis-admin-script', CPIS_PLUGIN_URL . '/js/admin.js', array( 'jquery', 'jquery-ui-core', 'jquery-ui-dialog' ), CPIS_VERSION, true );
 
-			$tags  = '<div title="' . esc_attr__( 'Insert a Product', 'cp-image-store' ) . '"><div style="padding:20px;">';
-			$tags .= '<div>' . esc_html__( 'Enter the Image ID:', 'cp-image-store' ) . '<br /><input id="product_id" name="product_id" style="width:100%" /></div>';
-			$tags .= '<div>' . esc_html__( 'Select the Layout:', 'cp-image-store' ) . '<br /><select id="layout" name="layout" style="width:100%"><option value="single">Single</option><option value="multiple">Multiple</option></select><br /><em>' . esc_html__( 'If the product is inserted in a page with other products, it is recommended the use of Multiple layout.', 'cp-image-store' ) . '</em></div>';
+			$tags  = '<div title="' . esc_attr__( 'Insert a Product', 'cp-image-store' ) . '"><div style="padding:10px;">';
+			$tags .= '<div><label for="product_id">' . esc_html__( 'Enter the Image ID:', 'cp-image-store' ) . '</label><input id="product_id" name="product_id" style="width:100%;margin-top:5px;" type="number" /></div>';
+			$tags .= '<div style="margin-top:20px;"><label for="layout">' . esc_html__( 'Select the Layout:', 'cp-image-store' ) . '</label><select id="layout" name="layout" style="width:100%;margin-top:5px;"><option value="single">Single</option><option value="multiple">Multiple</option></select><br /><em>' . esc_html__( 'If the product is inserted in a page with other products, it is recommended the use of Multiple layout.', 'cp-image-store' ) . '</em></div>';
 
 			$tags .= '</div></div>';
 

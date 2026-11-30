@@ -202,7 +202,7 @@ jQuery(window).on('load', function(){
                 $(this).remove();
             },
             buttons: [
-                {text: 'OK', click: function() {
+                {text: 'OK', class:"button-primary", click: function() {
                     var id  = $('#product_id').val(),
                         l   = $('#layout').val(),
                         sc  = '[codepeople-image-store-product id="'+id+'" layout="'+l+'"]';
